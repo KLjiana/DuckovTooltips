@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <Nullable>enable</Nullable>
+        <DuckovPath>D:\Steam\steamapps\common\Escape from Duckov</DuckovPath>
+        <ModPath>$(DuckovPath)\Duckov_Data\Mods\$(AssemblyName)</ModPath>
+        <ModName>$(AssemblyName)</ModName>
+        <ModDisplayName>测试模组</ModDisplayName>
+        <ModDescription>鸭科夫模组测试</ModDescription>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+        <PlatformTarget>x64</PlatformTarget>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+        <PlatformTarget>x64</PlatformTarget>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="$(DuckovPath)\Duckov_Data\Managed\TeamSoda.*"/>
+        <Reference Include="$(DuckovPath)\Duckov_Data\Managed\ItemStatsSystem.dll"/>
+        <Reference Include="$(DuckovPath)\Duckov_Data\Managed\Unity*"/>
+    </ItemGroup>
+
+
+    <Target Name="GenMod" AfterTargets="Build">
+        <WriteLinesToFile File="$(ModPath)\info.ini"
+                          Lines="
+name = $(ModName)
+displayName = $(ModDisplayName)
+description = $(ModDescription)
+                                "
+                          Overwrite="true"/>
+        <Copy SourceFiles="$(TargetDir)\$(AssemblyName).dll" DestinationFolder="$(ModPath)"/>
+    </Target>
+
+</Project>
